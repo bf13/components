@@ -1,0 +1,8 @@
+DoctrineEntity:
+    alias: de
+    properties:
+        total:
+          field: COUNT(de)
+        id:
+            field: de.id
+    conditions: []

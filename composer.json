@@ -1,0 +1,23 @@
+{
+	"name" : "bf13/component",
+	"description" : "BF13 application",
+	"type" : "symfony-bundle",
+	"authors" : [{
+			"name" : "Fouad YAMANI",
+			"email" : "fyamani@acefy.fr"
+		}
+	],
+	"keywords" : [
+		"App core"
+	],
+	"license" : "MIT",
+	"require" : {
+        "php": ">=8.1"
+	},
+	"minimum-stability" : "dev",
+    "autoload": {
+        "psr-4": {
+            "BF13\\Component": "src/"
+        }
+	}
+}
