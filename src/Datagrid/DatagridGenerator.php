@@ -2,9 +2,8 @@
 
 namespace BF13\Component\Datagrid;
 
-use BF13\BusinessApplicationBundle\Service\Profiler\Bf13ProfilerDataCollector;
 use BF13\Component\Datagrid\Formatter\FormatterInterface;
-use BF13\Component\Datagrid\Formatter\NullFormatter;
+use BF13\Component\Profiler\Bf13ProfilerDataCollector;
 use BF13\Component\Storage\DoctrineUnit\Connector;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Yaml\Yaml;

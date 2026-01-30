@@ -27,6 +27,8 @@ class DatagridEntity extends DatagridObject
 
     public $offset = 0;
 
+    protected $DomainRepository;
+
     public function __construct($DatagridSettings, $kernel)
     {
         $this->config = $DatagridSettings;

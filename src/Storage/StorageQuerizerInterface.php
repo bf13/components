@@ -37,8 +37,6 @@ interface StorageQuerizerInterface
     /**
      * Grouper les résultats
      *
-     * @param unknown_type $group_by
-     * @return \Rff\DomainBundle\Service\Shared\EntityQuerizer
      */
     public function group($groups = array());
 

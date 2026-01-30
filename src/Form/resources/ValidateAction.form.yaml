@@ -1,0 +1,8 @@
+metadata:
+  name: confirm_actiontype
+  fields:
+    confirm:
+      widget:
+        Symfony\Component\Form\Extension\Core\Type\CheckboxType:
+          label: Confirmer l'action
+          required: true

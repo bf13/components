@@ -2,12 +2,12 @@
 namespace BF13\Component\Form;
 
 use BF13\Component\Form\Exception\FormException;
-use Symfony\Component\Form\FormFactory;
 use BF13\BusinessApplicationBundle\Domain\VoBase;
-use App\Kernel;
 use BF13\BusinessApplicationBundle\Domain\LegacyVoBase;
-use BF13\BusinessApplicationBundle\Service\Profiler\Bf13ProfilerDataCollector;
+use BF13\Component\Form\Loader\NamespaceResolver;
+use BF13\Component\Profiler\Bf13ProfilerDataCollector;
 use BF13\Component\Form\Loader\YamlFileLoader;
+
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpKernel\KernelInterface;
 
@@ -22,12 +22,9 @@ use Symfony\Component\HttpKernel\KernelInterface;
  */
 class FormGenerator
 {
-
     protected $formFactory;
 
-    protected $loader_class;
-
-    public function __construct(FormFactoryInterface $formFactory = null, YamlFileLoader $loader_class, KernelInterface $kernel, Bf13ProfilerDataCollector $data_collector)
+    public function __construct(FormFactoryInterface $formFactory = null, protected YamlFileLoader $loader_class, protected KernelInterface $kernel, protected Bf13ProfilerDataCollector $data_collector, protected NamespaceResolver $NamespaceResolver)
     {
         $this->formFactory = $formFactory;
 
@@ -36,6 +33,8 @@ class FormGenerator
         $this->kernel = $kernel;
 
         $this->data_collector = $data_collector;
+
+        $this->NamespaceResolver = $NamespaceResolver;
     }
 
     /**
@@ -48,14 +47,21 @@ class FormGenerator
      */
     public function buildForm($model, $data = array(), $options = array())
     {
-        switch($model[0])
-        {
-            case '@':
-                $file = $this->kernel->locateResource($model);
-            break;
+        if($model[0] == '@') {
 
-            default:
-                $file = sprintf('%s/src/Resources/config/form/bf13/%s', $this->kernel->getProjectDir(), $model);
+            $file = $this->kernel->locateResource($model);
+
+        } else if (strpos($model, ':')) {
+
+            list($ns, $path) = explode(':', $model);
+
+            $file = $this->NamespaceResolver->getPathFromNamespace($ns);
+
+            $file .= $path;
+
+        } else {
+
+            $file = sprintf('%s/src/Resources/config/form/bf13/%s', $this->kernel->getProjectDir(), $model);
         }
 
         // if (isset($options['metadata']['extends'])) {

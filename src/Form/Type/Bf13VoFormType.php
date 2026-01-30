@@ -12,7 +12,7 @@ class Bf13VoFormType extends AbstractType implements DataMapperInterface
 
     protected $options;
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $this->options = $options;
 
@@ -21,7 +21,7 @@ class Bf13VoFormType extends AbstractType implements DataMapperInterface
         $builder->setDataMapper($form);
     }
 
-    public function mapDataToForms($data, $forms)
+    public function mapDataToForms($data, $forms): void
     {
         $forms = iterator_to_array($forms);
 
@@ -34,7 +34,7 @@ class Bf13VoFormType extends AbstractType implements DataMapperInterface
         }
     }
 
-    public function mapFormsToData($forms, &$data)
+    public function mapFormsToData($forms, &$data): void
     {
         $forms = iterator_to_array($forms);
 
@@ -54,7 +54,7 @@ class Bf13VoFormType extends AbstractType implements DataMapperInterface
         $data = new $class($values);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults(array(
             'invalid_message' => 'The selected file does not exist',
@@ -62,12 +62,12 @@ class Bf13VoFormType extends AbstractType implements DataMapperInterface
         ));
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return 'BF13\Component\Form\Type\Bf13FormType';
     }
 
-    protected function snakeToCamel($str = '')
+    protected function snakeToCamel($str = ''): string
     {
         $arr = array_map(function ($item) {
 

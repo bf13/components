@@ -2,7 +2,7 @@
 namespace BF13\Component\ValueList;
 
 use BF13\Component\Storage\DoctrineUnit\Connector;
-use BF13\Component\Storage\StorageConnectorInterface;
+use BF13\Component\ValueList\Entity\ValueList as EntityValueList;
 
 /**
  * Gestion des listes de valeurs
@@ -24,7 +24,7 @@ class ValueList
     protected function load()
     {
         $value_list = $this->repository
-            ->getQuerizer('BF13\BusinessApplicationBundle\Entity\ValueList')
+            ->getQuerizer(EntityValueList::class)
             ->datafields(['id', 'vlkey'])
             ->conditions(['_default' => []])
             ->results();

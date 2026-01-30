@@ -2,7 +2,7 @@
 
 namespace BF13\Component\LinkAction;
 
-use BF13\BusinessApplicationBundle\Service\Profiler\Bf13ProfilerDataCollector;
+use BF13\Component\Profiler\Bf13ProfilerDataCollector;
 use BF13\Component\Datagrid\Action\GlobalAction;
 use Symfony\Component\Yaml\Yaml;
 use BF13\Component\Datagrid\Action\GlobalActionCollection;

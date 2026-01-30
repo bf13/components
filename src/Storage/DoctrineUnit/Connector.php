@@ -1,13 +1,16 @@
 <?php
+
 namespace BF13\Component\Storage\DoctrineUnit;
 
-use BF13\BusinessApplicationBundle\Service\Profiler\Bf13ProfilerDataCollector;
-use BF13\Component\Storage\StorageConnectorInterface;
-use Symfony\Component\HttpKernel\Kernel;
-use BF13\Component\Storage\DoctrineUnit\Loader\YamlFileLoader;
-use BF13\Component\Storage\DoctrineUnit\Tools\Inspector;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\HttpKernel\KernelInterface;
+use BF13\Component\Profiler\Bf13ProfilerDataCollector;
+use BF13\Component\Storage\StorageConnectorInterface;
+use BF13\Component\Storage\DoctrineUnit\Loader\YamlFileLoader;
+use BF13\Component\Storage\DoctrineUnit\Mapping\DQL;
+use BF13\Component\Storage\DoctrineUnit\Tools\Inspector;
+use ReflectionClass;
 
 /**
  *
@@ -17,19 +20,17 @@ use Symfony\Component\HttpKernel\KernelInterface;
 class Connector implements StorageConnectorInterface
 {
 
-    protected $em;
-
     /**
      *
      * @param Kernel $kernel
      */
-    public function __construct(EntityManagerInterface $em, KernelInterface $kernel, Inspector $class_inspector, Bf13ProfilerDataCollector $data_collector)
+    public function __construct(protected EntityManagerInterface $em, protected KernelInterface $kernel, protected Inspector $class_inspector, protected Bf13ProfilerDataCollector $data_collector)
     {
         $this->em = $em;
 
         $this->kernel = $kernel;
 
-        $this->Inspector = $class_inspector;
+        $this->class_inspector = $class_inspector;
 
         $this->data_collector = $data_collector;
     }
@@ -68,6 +69,21 @@ class Connector implements StorageConnectorInterface
         return $querizer;
     }
 
+    protected function getDql($serialname)
+    {
+        $reflection = new ReflectionClass(new $serialname);
+
+        $attr = $reflection->getAttributes(DQL::class);
+
+        if (!isset($attr[0])) {
+            return;
+        }
+
+        $arg = $attr[0]->newInstance();
+
+        return $arg->path;
+    }
+
     protected function getSchema($serialname, $repository, $pattern = 'Resources/config/doctrine/%s.dql.yaml')
     {
         $parts = explode('\\', $serialname);
@@ -80,10 +96,11 @@ class Connector implements StorageConnectorInterface
 
         $file = sprintf($pattern, $class);
 
-        if ($bundle != 'App') {
+        if ($path = $this->getDql($serialname)) {
+
+        } else if (substr($bundle, 0, 1) == '@') {
             $settings_file = sprintf('@%s/%s', $bundle, $file);
             $path = $this->kernel->locateResource($settings_file);
-
         } else {
 
             $settings_file = sprintf('%s/src/%s', $this->kernel->getProjectDir(), $file);
@@ -105,7 +122,7 @@ class Connector implements StorageConnectorInterface
             $loader->loadSchemaData($schema);
         } catch (\Exception $e) {
 
-            $Inspected = $this->Inspector->inspect($repository->getClassName());
+            $Inspected = $this->class_inspector->inspect($repository->getClassName());
 
             $namespace = $repository->getClassName();
 

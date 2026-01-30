@@ -1,0 +1,21 @@
+BF13\Component\ValueList\Entity\ValueList:
+    alias: vl
+    properties:
+        total:
+            field: COUNT(vl)
+        id:
+            field: vl.id
+        vlkey:
+            field: vl.vlkey
+        data:
+            field: vl.data
+
+    conditions:
+        _default:
+            sort:
+                id: ASC
+        by_valuelist:
+            items:
+                name: "vl.vlkey LIKE :name"
+            sort:
+                id: ASC

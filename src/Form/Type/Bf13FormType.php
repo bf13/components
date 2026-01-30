@@ -21,7 +21,7 @@ class Bf13FormType extends AbstractType implements FormTypeInterface
 
     protected $translatable;
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         if (! isset($options['metadata'])) {
 
@@ -48,7 +48,7 @@ class Bf13FormType extends AbstractType implements FormTypeInterface
         $this->addFields($builder, $options);
     }
 
-    protected function addFields($builder, $options)
+    protected function addFields($builder, $options): void
     {
         foreach ($this->metaData->getFields() as $fieldname => $params) {
 
@@ -94,7 +94,7 @@ class Bf13FormType extends AbstractType implements FormTypeInterface
      * {@inheritdoc}
      *
      */
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults(array(
             'metadata' => null,

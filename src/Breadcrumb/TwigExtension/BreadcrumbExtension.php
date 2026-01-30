@@ -14,7 +14,7 @@ class BreadcrumbExtension extends AbstractExtension
         $this->breadcrumb = $breadcrumb;
     }
 
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return array(
             new TwigFunction('BreadcrumbOptions', [$this, 'BreadcrumbOptionsFunction']),

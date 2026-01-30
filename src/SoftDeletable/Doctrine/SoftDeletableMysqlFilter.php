@@ -13,14 +13,14 @@ use BF13\Component\SoftDeletable\SoftDeletableInterface;
 class SoftDeletableMysqlFilter extends SQLFilter
 {
 
-    public function addFilterConstraint(ClassMetadata $targetEntity, $targetTableAlias)
+    public function addFilterConstraint(ClassMetadata $targetEntity, $targetTableAlias): string
     {
-        if (! $targetEntity->getReflectionClass()->implementsInterface('BF13\Component\SoftDeletable\SoftDeletableInterface')) {
+        if (! $targetEntity->getReflectionClass()->implementsInterface(SoftDeletableInterface::class)) {
             return "";
         }
 
         $date = date("Y-m-d H:i:s");
-        
+
         return sprintf("%s.deletedAt > '%s' OR %s.deletedAt IS NULL", $targetTableAlias, $date, $targetTableAlias);
     }
 }

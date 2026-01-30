@@ -7,12 +7,12 @@ use BF13\Component\ValueList\ValueList;
 
 class ValueListExtension extends AbstractExtension
 {
-    public function __construct(ValueList $valueListService)
+    public function __construct(protected ValueList $valueListService)
     {
         $this->valueListService = $valueListService;
     }
 
-    public function getFilters()
+    public function getFilters(): array
     {
         return [
             new TwigFilter('value_list', [$this, 'valueListFilter']),

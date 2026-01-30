@@ -5,6 +5,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use BF13\Component\ValueList\ValueList;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
 class ValueListType extends AbstractType
 {
@@ -14,7 +15,7 @@ class ValueListType extends AbstractType
         $this->valueList = $valueList;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $v = $this->valueList;
 
@@ -34,9 +35,9 @@ class ValueListType extends AbstractType
      * {@inheritdoc}
      *
      */
-    public function getParent()
+    public function getParent(): ?string
     {
-        return 'Symfony\Component\Form\Extension\Core\Type\ChoiceType';
+        return ChoiceType::class;
     }
 
     /**
@@ -44,7 +45,7 @@ class ValueListType extends AbstractType
      * {@inheritdoc}
      *
      */
-    public function getName()
+    public function getName(): string
     {
         return 'value_list';
     }

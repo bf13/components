@@ -278,9 +278,16 @@ class Querizer implements StorageQuerizerInterface
      * (non-PHPdoc)
      * @see \BF13\Component\Storage\StorageQuerizerInterface::result()
      */
-    public function result($mode = null)
+    public function result($mode = null, $callable = null)
     {
-        return current($this->results($mode));
+        $result = current($this->results($mode));
+
+        if($callable && $callable instanceof Closure)
+        {
+            $result = $callable($result);
+        }
+
+        return $result;
     }
 
     /**
@@ -289,14 +296,20 @@ class Querizer implements StorageQuerizerInterface
      */
     public function results($mode = null, $callable = null)
     {
-        $result = $this->exec()->getResult($mode);
+        $results = $this->exec()->getResult($mode);
 
         if($callable && $callable instanceof Closure)
         {
-            $result = $callable($result);
+            $rebuild = [];
+            foreach($results as $result)
+            {
+                $rebuild[] = $callable($result);
+            }
+
+            $results = $rebuild;
         }
 
-        return $result;
+        return $results;
     }
 
     /**
